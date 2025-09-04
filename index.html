@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para la mejor amiga del mundo</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: #0b0b33;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Logo */
+    .logo img {
+      width: 220px;
+      margin-top: 20px;
+    }
+
+    .slogan {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 40px;
+    }
+
+    h2 {
+      margin-top: 10px;
+      font-weight: normal;
+    }
+
+    .cartas {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+      gap: 20px;
+    }
+
+    .carta {
+      width: 120px;
+      height: 80px;
+      background: white;
+      color: black;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+      transition: transform 0.3s;
+    }
+
+    .carta:hover {
+      transform: scale(1.1);
+    }
+
+    /* Popup */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-contenido {
+      background: white;
+      color: black;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 400px;
+      animation: aparecer 0.5s ease;
+    }
+
+    .cerrar {
+      background: crimson;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .cerrar:hover {
+      background: darkred;
+    }
+
+    @keyframes aparecer {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Corazones */
+    .corazon {
+      position: absolute;
+      top: -20px;
+      font-size: 20px;
+      color: red;
+      animation: caer 5s linear infinite;
+    }
+
+    @keyframes caer {
+      from { transform: translateY(-20px); opacity: 1; }
+      to { transform: translateY(100vh); opacity: 0; }
+    }
+
+    /* Estrellas */
+    .estrella {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: brillar 2s infinite alternate;
+    }
+
+    @keyframes brillar {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    /* Meteoros */
+    .meteoro {
+      position: absolute;
+      width: 2px;
+      height: 100px;
+      background: linear-gradient(white, transparent);
+      opacity: 0.8;
+      transform: rotate(45deg);
+      animation: meteoros 2s linear forwards;
+    }
+
+    @keyframes meteoros {
+      from { transform: translate(0, 0) rotate(45deg); opacity: 1; }
+      to { transform: translate(-500px, 500px) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo">
+    <img src="logo.png" alt="KeiQRoshi">
+    <div class="slogan">Eres la primera cliente de KeiQRoshi</div>
+  </div>
+
+  <h1>🌸 Para la mejor amiga del mundo 🌸</h1>
+  <h2>Gracias por estar siempre conmigo ❤️</h2>
+
+
+  <div class="cartas">
+    <div class="carta" onclick="abrirCarta(1)">📩 Carta 1</div>
+    <div class="carta" onclick="abrirCarta(2)">📩 Carta 2</div>
+    <div class="carta" onclick="abrirCarta(3)">📩 Carta 3</div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-contenido">
+      <h3 id="titulo-carta"></h3>
+      <p id="mensaje-carta"></p>
+      <button class="cerrar" onclick="cerrarModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    // ⭐ Estrellas
+    for (let i = 0; i < 150; i++) {
+      let estrella = document.createElement("div");
+      estrella.classList.add("estrella");
+      estrella.style.top = Math.random() * window.innerHeight + "px";
+      estrella.style.left = Math.random() * window.innerWidth + "px";
+      estrella.style.animationDuration = (Math.random() * 3 + 1) + "s";
+      document.body.appendChild(estrella);
+    }
+
+    // ❤️ Corazones
+    setInterval(() => {
+      let corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.innerHTML = "❤️";
+      corazon.style.left = Math.random() * window.innerWidth + "px";
+      corazon.style.fontSize = Math.random() * 20 + 15 + "px";
+      document.body.appendChild(corazon);
+
+      setTimeout(() => { corazon.remove(); }, 5000);
+    }, 300);
+
+    // 🌠 Meteoros
+    setInterval(() => {
+      let meteoro = document.createElement("div");
+      meteoro.classList.add("meteoro");
+      meteoro.style.top = Math.random() * window.innerHeight/2 + "px";
+      meteoro.style.left = (Math.random() * window.innerWidth + 200) + "px";
+      document.body.appendChild(meteoro);
+
+      setTimeout(() => { meteoro.remove(); }, 2000);
+    }, 1200);
+
+    // 📩 Cartas con mensajes
+    const mensajes = {
+      1: "Eres la mejor amiga que alguien podría tener 💖 Siempre estás cuando más te necesito.",
+      2: "Gracias por cada risa, cada consejo y cada momento juntos 🌸✨",
+      3: "No importa la distancia, nuestra amistad siempre será infinita 🚀💫"
+    };
+
+    function abrirCarta(num) {
+      document.getElementById("titulo-carta").innerText = "Carta " + num;
+      document.getElementById("mensaje-carta").innerText = mensajes[num];
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function cerrarModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+  </script>
+<br><br>
+<audio id="music1" loop>
+    <source src="audio/cancion.mp3" type="audio/mpeg">
+    Este navegador no acepta audios
+  </audio>
+  
+  <script>
+  let musicaIniciada = false;
+  
+  document.addEventListener("click", () => {
+    if (!musicaIniciada) {
+      const audio = document.getElementById("music1");
+      audio.play().then(() => {
+        musicaIniciada = true;
+        console.log("🎵 Música reproduciéndose");
+      }).catch(err => {
+        console.error("No se pudo reproducir:", err);
+      });
+    }
+  });
+  </script>
+  
+</body>
+</html>
